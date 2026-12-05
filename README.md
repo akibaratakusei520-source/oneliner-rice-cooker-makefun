@@ -22,10 +22,12 @@ This writes the line to `entry.txt` inside `$MAKEFUN_OUTPUT_DIR`
 ## How it works
 
 `main.py` keeps the line in a single `LINE` constant, resolves the
-output folder from the `MAKEFUN_OUTPUT_DIR` environment variable, and
-writes the line plus a trailing newline to `entry.txt`. A small guard
-checks the line really is one line before anything is written, so a
-stray newline can never slip into the entry.
+output folder from the `MAKEFUN_OUTPUT_DIR` environment variable, creates
+that folder if needed, and writes the line plus a trailing newline to
+`entry.txt`. A small guard
+checks the line really is one line, is not empty, and fits the
+1–140 character limit before anything is written, so a stray newline
+can never slip into the entry.
 
 ---
 
